@@ -1,2 +1,347 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Davian G | Sonic Universe</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "secondary-fixed": "#e5e2e1",
+                      "error": "#ffb4ab",
+                      "surface-container": "#1e2020",
+                      "muted-gold": "#856A1F",
+                      "on-primary": "#3c2f00",
+                      "primary-fixed": "#ffe088",
+                      "surface-container-highest": "#333535",
+                      "metallic-gold": "#C5A028",
+                      "on-tertiary-fixed-variant": "#474646",
+                      "on-tertiary-fixed": "#1c1b1b",
+                      "on-background": "#e2e2e2",
+                      "surface": "#121414",
+                      "on-primary-fixed-variant": "#574500",
+                      "on-error": "#690005",
+                      "secondary-fixed-dim": "#c8c6c5",
+                      "surface-container-lowest": "#0c0f0f",
+                      "surface-variant": "#333535",
+                      "background": "#121414",
+                      "on-secondary": "#313030",
+                      "on-error-container": "#ffdad6",
+                      "surface-tint": "#e9c349",
+                      "on-secondary-fixed": "#1c1b1b",
+                      "tertiary-fixed": "#e5e2e1",
+                      "error-container": "#93000a",
+                      "on-tertiary-container": "#464545",
+                      "on-primary-container": "#554300",
+                      "secondary": "#c8c6c5",
+                      "surface-container-high": "#282a2b",
+                      "tertiary-container": "#b5b2b2",
+                      "tertiary-fixed-dim": "#c9c6c5",
+                      "on-surface-variant": "#d0c5af",
+                      "glass-stroke": "rgba(255, 255, 255, 0.1)",
+                      "surface-bright": "#37393a",
+                      "deep-obsidian": "#050505",
+                      "inverse-primary": "#735c00",
+                      "inverse-on-surface": "#2f3131",
+                      "on-primary-fixed": "#241a00",
+                      "outline-variant": "#4d4635",
+                      "primary-fixed-dim": "#e9c349",
+                      "primary": "#f2ca50",
+                      "on-surface": "#e2e2e2",
+                      "outline": "#99907c",
+                      "tertiary": "#d0cecd",
+                      "on-secondary-container": "#b7b5b4",
+                      "primary-container": "#d4af37",
+                      "surface-dim": "#121414",
+                      "inverse-surface": "#e2e2e2",
+                      "on-tertiary": "#313030",
+                      "surface-container-low": "#1a1c1c",
+                      "on-secondary-fixed-variant": "#474746",
+                      "secondary-container": "#474746"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "margin-desktop": "80px",
+                      "container-max": "1440px",
+                      "margin-mobile": "20px",
+                      "stack-sm": "8px",
+                      "gutter": "24px",
+                      "stack-lg": "32px",
+                      "stack-md": "16px",
+                      "section-gap": "120px"
+              },
+              "fontFamily": {
+                      "headline-display": ["Playfair Display"],
+                      "headline-lg": ["Playfair Display"],
+                      "headline-md": ["Playfair Display"],
+                      "label-caps": ["Hanken Grotesk"],
+                      "headline-lg-mobile": ["Playfair Display"],
+                      "body-lg": ["Hanken Grotesk"],
+                      "body-md": ["Hanken Grotesk"],
+                      "nav-link": ["Hanken Grotesk"]
+              },
+              "fontSize": {
+                      "headline-display": ["72px", {"lineHeight": "80px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg": ["48px", {"lineHeight": "56px", "fontWeight": "600"}],
+                      "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "nav-link": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(26, 26, 26, 0.8);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, transparent 0%, #121414 100%);
+        }
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-deep-obsidian text-on-surface selection:bg-metallic-gold selection:text-deep-obsidian">
+<!-- TopNavBar -->
+<header class="bg-surface/80 backdrop-blur-xl dark:bg-surface/80 docked full-width top-0 sticky border-b border-glass-stroke z-50">
+<nav class="flex justify-between items-center w-full px-margin-desktop h-20 max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md italic font-semibold text-on-surface dark:text-on-surface" href="/home">Davian G</a>
+<div class="hidden md:flex gap-stack-lg items-center">
+<a class="font-nav-link text-nav-link text-primary font-bold border-b-2 border-primary pb-1" href="/home">Home</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors" href="/releases">Releases</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors" href="/tour">Tour</a>
+<a class="font-nav-link text-nav-link text-on-surface-variant hover:text-on-surface transition-colors" href="/about">About</a>
+</div>
+<div class="flex items-center gap-stack-md">
+<button class="material-symbols-outlined text-primary scale-100 active:scale-95 transition-transform">search</button>
+<button class="material-symbols-outlined text-primary scale-100 active:scale-95 transition-transform">account_circle</button>
+</div>
+</nav>
+</header>
+<!-- Immersive Hero -->
+<section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Davian G Cinematic Hero" class="w-full h-full object-cover opacity-60 scale-105" src="https://lh3.googleusercontent.com/aida/AP1WRLv7T9yKPkhKXp1kCtBeeaOTaGYxGeUsVxVnOGKaFvc2iL_JQi7v2pfSsMn06D8mK-UQV05nVCg55DFoED0d59EtoNZ2s4WTpdMs_gPIx-mZOrELd7SWq3KBF72bd1G7aR9vb8It1_66lqPyAHuX_-_R2nf8MZaHTo2MTTofPTItrGShwXFuu18GqbnE6qlheJgDuDWKGdYd5C2a8obJdt2IjEGOV-4SgfspQergM0eBE4JlzMo6SVlBrg"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 text-center px-margin-mobile md:px-margin-desktop max-w-4xl mx-auto">
+<span class="font-label-caps text-label-caps text-metallic-gold mb-stack-md block tracking-[0.4em] uppercase">Now Entering</span>
+<h1 class="font-headline-display text-headline-display text-on-surface mb-stack-lg italic leading-tight">Welcome to the sonic universe of Davian G</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-lg max-w-2xl mx-auto">Experience the intersection of rhythmic fluidity and high-end production in a curated cinematic landscape.</p>
+<div class="flex gap-gutter justify-center">
+<a class="bg-metallic-gold text-deep-obsidian px-stack-lg py-4 font-label-caps text-label-caps rounded-lg hover:scale-105 transition-transform duration-300" href="#featured">Explore Sound</a>
+<a class="glass-stroke border text-on-surface px-stack-lg py-4 font-label-caps text-label-caps rounded-lg hover:bg-white/10 transition-colors duration-300" href="/releases">Releases</a>
+</div>
+</div>
+</section>
+<!-- Brand Assets / Asymmetric Banner -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto overflow-hidden">
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-7 reveal-on-scroll">
+<div class="relative aspect-[16/9] rounded-xl overflow-hidden glass-card group">
+<img alt="Core Artistic Vision" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/AP1WRLs1OYAveJbWrv3QvTJd63U1X5b3J6InhLUXCF0_v7Z-OZ62rxt3N1RRIjaQZ8dDQGNQ4jcb8n_7qf7ZPRt0qw2mnJ35iDJIQPQb8LrRip4x6ywUYQG4HckGF9ywdmxodMPgLgAStKpQBBV1I2_M9TxMLsuU5EMDDyBXhwGIxyMoYoIy5tz8s8bqd7Kz1IowpMbOPpnd7PUraCXmHoVPeh2xQyyNEkqtU-24Iwea72xgIu4tXdrY2RaeTZI"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-obsidian/80 to-transparent"></div>
+</div>
+</div>
+<div class="md:col-span-5 reveal-on-scroll flex flex-col gap-stack-md">
+<span class="font-label-caps text-label-caps text-muted-gold tracking-widest">ARTISTIC DEPTH</span>
+<h2 class="font-headline-lg text-headline-lg italic">The Essence of Frequency</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                    Davian G craft environments, not just tracks. Every sound is a deliberate movement within a vast,enigmatic studio session where high-fidelity meets raw artistic expression.
+                </p>
+<div class="pt-stack-md">
+<a class="text-metallic-gold font-label-caps text-label-caps flex items-center gap-2 group" href="/about">
+                        Read the journey 
+                        <span class="material-symbols-outlined group-hover:translate-x-2 transition-transform">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Releases: Bento Grid Style -->
+<section class="py-section-gap bg-surface-container-low/30" id="featured">
+<div class="px-margin-desktop max-w-container-max mx-auto">
+<div class="flex justify-between items-end mb-section-gap reveal-on-scroll">
+<div>
+<span class="font-label-caps text-label-caps text-muted-gold mb-2 block">DISCOGRAPHY</span>
+<h2 class="font-headline-lg text-headline-lg">Latest Releases</h2>
+</div>
+<a class="bg-metallic-gold text-deep-obsidian px-stack-lg py-3 rounded-full font-label-caps text-label-caps" href="/releases">View All</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter reveal-on-scroll">
+<!-- Adicta -->
+<div class="md:col-span-2 md:row-span-2 group relative rounded-xl overflow-hidden glass-card">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="A cinematic cover art for Adicta featuring deep obsidian shadows and subtle golden atmospheric light leaks reflecting off a polished surface. The mood is intense and enigmatic." src="https://lh3.googleusercontent.com/aida/AP1WRLv_H9libyFFaJrg-wSoNE1SkCBPXfiIGRTdli2rOnCeVIz1yRBFH7hyvb6cHN7SLeWL3eTMCLUlw5dEkpBUWYIFiqE6KYALQcHA3LaFo6mzeyXF_0-d53ISSyNvFGhXoRH5Da3qgc2iP_JHcR6OXTwjW6EcDUMKoE9pUdsTSWd8bfq3dlI_BGBuspgae5rL5bu6T9v1I1WOeU5t9XBvG5giRC8HibtoD8dpPbkYnM6ACtek9uT_RD-JiUw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-deep-obsidian via-deep-obsidian/20 to-transparent opacity-90"></div>
+<div class="absolute bottom-0 left-0 p-stack-lg w-full flex justify-between items-end">
+<div>
+<span class="font-label-caps text-label-caps text-metallic-gold">NEW RELEASE</span>
+<h3 class="font-headline-md text-headline-md mt-2">Adicta</h3>
+</div>
+<button class="w-12 h-12 rounded-full bg-metallic-gold text-deep-obsidian flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</button>
+</div>
+</div>
+<!-- Freya -->
+<div class="group relative rounded-xl overflow-hidden glass-card">
+<img class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Abstract sonic visual representing the track Freya with ethereal light trails in metallic gold against a dark obsidian background. Minimalist and sophisticated aesthetic." src="https://lh3.googleusercontent.com/aida/AP1WRLvFil3169y9tGSFen0ZYqoJkhpTTjZE3xeKtHpUxyEyGnkAOGWk8w0J9pAzymkA7wp3lQXlhVds8BwovNQcflqPVBCEoZtuX5GuZQR4KglV3h5oz-Bq_z-e7INCNUjQamGJXp-OxUh7GlrQk482J0JKBVxcOQA4Ha80YeF5FWJcKRfP__XPKDfYBQhwRkUE21HP1udJM4z0Ev-kcqaqgReU5Blm-axz2d8iP_JC5ZJeq0gQp7LAB52CDh4"/>
+<div class="p-stack-md">
+<h3 class="font-headline-md text-[24px] mb-1">freya</h3>
+<p class="font-body-md text-on-surface-variant text-sm">Experimental Ambient</p>
+</div>
+</div>
+<!-- Ishq -->
+<div class="group relative rounded-xl overflow-hidden glass-card">
+<img class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Immersive landscape photography for Ishq featuring deep blue and gold hues under a starry night sky. The scene feels like a private studio session in a concert hall." src="https://lh3.googleusercontent.com/aida/AP1WRLugeZhEnUJIlB5dZBrt1vTs93Rjip7-BX6LwGsCp0eI0p5PXJF80ds3J76SCvHTTfd9-PGBcCAhQJcWMqKv-IGKl58QpR2IApnt5XEv4nYEwOpBkp0E-nm-O-ApXBnD85zdaju77fsyRmC5ePDlNTfx4MjGqrWH8J-ot0Ga1q02xU4NcUbCh_2uNrYqsVZ0r9ugX84MGqUlKBNCj_m--g6funOMM4qaE_m6oBnLVC9cfqBKMIuSXil7F4g"/>
+<div class="p-stack-md">
+<h3 class="font-headline-md text-[24px] mb-1">Ishq</h3>
+<p class="font-body-md text-on-surface-variant text-sm">Cinematic Soul</p>
+</div>
+</div>
+<!-- Other Tracks in list style -->
+<div class="md:col-span-2 flex flex-col gap-stack-sm mt-stack-lg md:mt-0">
+<div class="flex items-center justify-between p-stack-md border-b border-glass-stroke group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-gutter">
+<span class="font-label-caps text-muted-gold">04</span>
+<span class="font-headline-md text-[20px]">moment</span>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity text-primary">play_circle</span>
+</div>
+<div class="flex items-center justify-between p-stack-md border-b border-glass-stroke group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-gutter">
+<span class="font-label-caps text-muted-gold">05</span>
+<span class="font-headline-md text-[20px]">grynn</span>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity text-primary">play_circle</span>
+</div>
+<div class="flex items-center justify-between p-stack-md border-b border-glass-stroke group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-gutter">
+<span class="font-label-caps text-muted-gold">06</span>
+<span class="font-headline-md text-[20px]">we fly</span>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity text-primary">play_circle</span>
+</div>
+<div class="flex items-center justify-between p-stack-md border-b border-glass-stroke group hover:bg-white/5 transition-colors">
+<div class="flex items-center gap-gutter">
+<span class="font-label-caps text-muted-gold">07</span>
+<span class="font-headline-md text-[20px]">humnava</span>
+</div>
+<span class="material-symbols-outlined opacity-0 group-hover:opacity-100 transition-opacity text-primary">play_circle</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Social / Get Involved -->
+<section class="py-section-gap px-margin-desktop max-w-container-max mx-auto reveal-on-scroll">
+<div class="glass-card rounded-2xl p-stack-lg md:p-section-gap flex flex-col items-center text-center">
+<span class="font-label-caps text-label-caps text-metallic-gold mb-stack-md tracking-widest">COMMUNITY</span>
+<h2 class="font-headline-lg text-headline-lg mb-stack-lg">Get Involved:</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter w-full max-w-3xl">
+<a class="flex flex-col items-center gap-stack-sm p-stack-lg rounded-xl border border-glass-stroke hover:border-metallic-gold hover:bg-metallic-gold/10 transition-all duration-300" href="https://open.spotify.com/artist/4rHtfPh2FfqAsYxA601mxL">
+<span class="material-symbols-outlined text-headline-md" style="font-variation-settings: 'FILL' 1;">music_note</span>
+<span class="font-label-caps">Spotify</span>
+</a>
+<a class="flex flex-col items-center gap-stack-sm p-stack-lg rounded-xl border border-glass-stroke hover:border-metallic-gold hover:bg-metallic-gold/10 transition-all duration-300" href="https://instagram.com/_DavianG">
+<span class="material-symbols-outlined text-headline-md">photo_camera</span>
+<span class="font-label-caps">Instagram</span>
+</a>
+<a class="flex flex-col items-center gap-stack-sm p-stack-lg rounded-xl border border-glass-stroke hover:border-metallic-gold hover:bg-metallic-gold/10 transition-all duration-300" href="https://www.youtube.com/@DavianG">
+<span class="material-symbols-outlined text-headline-md">play_circle</span>
+<span class="font-label-caps">you tube</span>
+</a>
+<a class="flex flex-col items-center gap-stack-sm p-stack-lg rounded-xl border border-glass-stroke hover:border-metallic-gold hover:bg-metallic-gold/10 transition-all duration-300" href="https://x.com/_daviang">
+<span class="material-symbols-outlined text-headline-md">brand_family</span>
+<span class="font-label-caps">x</span>
+</a>
+</div>
+<div class="mt-section-gap text-center">
+<p class="font-body-md text-on-surface-variant max-w-lg mb-stack-lg">Connect with the sounds that define a generation of sonic explorations.</p>
+<div class="flex gap-stack-md justify-center opacity-60">
+<span class="material-symbols-outlined">face_nod</span>
+<span class="material-symbols-outlined">add_to_home_screen</span>
+<span class="material-symbols-outlined">chat</span>
+<span class="material-symbols-outlined">share</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-deep-obsidian dark:bg-deep-obsidian full-width py-section-gap border-t border-glass-stroke">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop w-full max-w-container-max mx-auto gap-stack-lg">
+<div class="flex flex-col items-center md:items-start">
+<span class="font-headline-md text-headline-md text-primary italic mb-2">Davian G</span>
+<p class="text-on-surface-variant font-body-md text-body-md">THANKS FOR VISITING DAVIAN G WORLD</p>
+</div>
+<div class="flex gap-gutter">
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Press Kit</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">© 2024 Davian G. All rights reserved.</p>
+</div>
+</footer>
+<script>
+        // Simple scroll reveal interaction
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // Atmospheric mouse glow effect
+        document.addEventListener('mousemove', (e) => {
+            const glow = document.createElement('div');
+            glow.className = 'fixed pointer-events-none w-[500px] h-[500px] rounded-full blur-[120px] opacity-[0.03] z-[-1]';
+            glow.style.background = 'radial-gradient(circle, #C5A028 0%, transparent 70%)';
+            glow.style.left = `${e.clientX - 250}px`;
+            glow.style.top = `${e.clientY - 250}px`;
+            
+            // Limit creation for performance
+            if (Math.random() > 0.95) {
+                document.body.appendChild(glow);
+                setTimeout(() => glow.remove(), 1000);
+            }
+        });
+    </script>
+</body></html>
